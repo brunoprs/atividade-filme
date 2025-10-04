@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleção de Filme Favorito</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Qual seu estilo de filme favorito?</h2>
+
+        <ul class="lista-opcoes">
+            <li>1 - Ação</li>
+            <li>2 - Comédia</li>
+            <li>3 - Drama</li>
+            <li>4 - Terror</li>
+            <li>5 - Ficção Científica</li>
+            <li>6 - Romance</li>
+        </ul>
+
+        <label for="opcao">Digite o número do seu estilo favorito:</label>
+        <input type="number" id="opcao" placeholder="Digite um número de 1 a 6">
+
+        <button onclick="selecionarEstilo()">Selecionar</button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        function selecionarEstilo() {
+            const resultadoP = document.getElementById('resultado');
+            const opcaoDigitada = document.getElementById('opcao').value;
+
+            const opcaoNumero = parseInt(opcaoDigitada);
+            let estiloSelecionado;
+
+            switch (opcaoNumero) {
+                case 1:
+                    estiloSelecionado = "Ação";
+                    break;
+                case 2:
+                    estiloSelecionado = "Comédia";
+                    break;
+                case 3:
+                    estiloSelecionado = "Drama";
+                    break;
+                case 4:
+                    estiloSelecionado = "Terror";
+                    break;
+                case 5:
+                    estiloSelecionado = "Ficção Científica";
+                    break;
+                case 6:
+                    estiloSelecionado = "Romance";
+                    break;
+                default:
+                    resultadoP.innerHTML = "Opção inválida. Por favor, digite um número de 1 a 6.";
+                    resultadoP.className = 'erro';
+                    return; 
+            }
+
+            resultadoP.innerHTML = `Seu estilo de filme favorito é: <strong>${estiloSelecionado}</strong>`;
+            resultadoP.className = 'sucesso';
+        }
+    </script>
+
+</body>
+</html>
